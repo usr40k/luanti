@@ -24,6 +24,9 @@ sed -i 's/^ver=1\.25\.1$/ver=1.23.1/; s/-DALSOFT_NO_CONFIG_UTIL=TRUE/-DALSOFT_NO
 # SQLite: its SQL math functions need log2(), which bionic only has from API 18
 sed -i 's/--disable-fts{3,4,5} --disable-rtree$/--disable-fts{3,4,5} --disable-rtree --disable-math/' "$work/scripts/SQLite.sh"
 
+# SQLite: only the library is needed, and its shell does not link without math
+sed -i 's/^\tmake$/\tmake libsqlite3.a/; s/^\tmake_install_copy$/\tmkdir $pkgdir\/include\n\tcp libsqlite3.a $pkgdir\/\n\tcp $srcdir\/sqlite-autoconf\/sqlite3.h $srcdir\/sqlite-autoconf\/sqlite3ext.h $pkgdir\/include\//' "$work/scripts/SQLite.sh"
+
 cd "$work"
 for script in scripts/*.sh; do
 	name=$(basename "$script" .sh)
