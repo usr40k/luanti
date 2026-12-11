@@ -709,8 +709,8 @@ skip_invisible:
 	if (diag_draws < 12) {
 		diag_draws++;
 		size_t quads = 0;
-		for (auto *page : Glyph_Pages)
-			quads += page->render_positions.size();
+		for (u32 i = 0; i < Glyph_Pages.size(); ++i)
+			quads += Glyph_Pages[i]->render_positions.size();
 		warningstream << "FONTDIAG: draw " << utext.size() << " chars, " << quads
 			<< " quads, line height " << lineHeight << ", at "
 			<< position.UpperLeftCorner.X << "," << position.UpperLeftCorner.Y
