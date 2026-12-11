@@ -15,6 +15,9 @@ grep -q 'API=16$' "$work/build.sh" || { echo "could not set API level in build.s
 # own list-based cache instead of calling a function that is not there.
 sed -i 's/^\tmake$/\tmake -C intl/; s/--enable-static --disable-shared$/--enable-static --disable-shared ac_cv_func_tsearch=no/' "$work/scripts/Gettext.sh"
 
+# libzip: its command line tools need fts, which Android 4.1 lacks
+sed -i 's/-DBUILD_{EXAMPLES,OSSFUZZ,REGRESS}=OFF/-DBUILD_{TOOLS,EXAMPLES,OSSFUZZ,REGRESS,DOC}=OFF/' "$work/scripts/LibZip.sh"
+
 cd "$work"
 for script in scripts/*.sh; do
 	name=$(basename "$script" .sh)
