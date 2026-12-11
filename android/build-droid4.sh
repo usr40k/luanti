@@ -21,6 +21,9 @@ sed -i 's/-DBUILD_{EXAMPLES,OSSFUZZ,REGRESS}=OFF/-DBUILD_{TOOLS,EXAMPLES,OSSFUZZ
 # OpenAL Soft: newer releases need C++20 library features that NDK r23 lacks
 sed -i 's/^ver=1\.25\.1$/ver=1.23.1/; s/-DALSOFT_NO_CONFIG_UTIL=TRUE/-DALSOFT_NO_CONFIG_UTIL=TRUE -DALSOFT_UTILS=FALSE -DALSOFT_EXAMPLES=FALSE/' "$work/scripts/OpenAL-Soft.sh"
 
+# SQLite: its SQL math functions need log2(), which bionic only has from API 18
+sed -i 's/--disable-fts{3,4,5} --disable-rtree$/--disable-fts{3,4,5} --disable-rtree --disable-math/' "$work/scripts/SQLite.sh"
+
 cd "$work"
 for script in scripts/*.sh; do
 	name=$(basename "$script" .sh)
