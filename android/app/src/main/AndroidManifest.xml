@@ -65,6 +65,7 @@
 
 		<provider
             android:name=".LuantiDocumentsProvider"
+            android:enabled="@bool/has_documents_provider"
             android:authorities="net.minetest.minetest.documents"
             android:exported="true"
             android:grantUriPermissions="true"
