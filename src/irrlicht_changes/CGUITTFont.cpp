@@ -229,24 +229,6 @@ void CGUITTGlyphPage::updateTexture()
 	for (auto &it : glyph_to_be_paged)
 		it.surface->copyTo(pageholder, it.glyph->source_rect.UpperLeftCorner);
 
-	// Temporary diagnostics for missing text on Android 4.1
-	static int diag_count = 0;
-	if (diag_count < 12) {
-		diag_count++;
-		u32 visible = 0;
-		for (u32 y = 0; y < size.Height; y++)
-			for (u32 x = 0; x < size.Width; x++)
-				visible += pageholder->getPixel(x, y).getAlpha() > 0;
-		const auto &first = glyph_to_be_paged.front();
-		const auto dim = first.surface->getDimension();
-		const auto &rect = first.glyph->source_rect;
-		warningstream << "FONTDIAG: page " << size.Width << "x" << size.Height
-			<< " format " << (int)format << ", new glyphs " << glyph_to_be_paged.size()
-			<< ", first surface " << dim.Width << "x" << dim.Height
-			<< ", first rect " << rect.getWidth() << "x" << rect.getHeight()
-			<< ", visible pixels " << visible << std::endl;
-	}
-
 	pageholder->drop();
 	texture->unlock();
 	glyph_to_be_paged.clear();
@@ -704,18 +686,6 @@ skip_invisible:
 
 	// Draw now.
 	update_glyph_pages();
-
-	static int diag_draws = 0;
-	if (diag_draws < 12) {
-		diag_draws++;
-		size_t quads = 0;
-		for (u32 i = 0; i < Glyph_Pages.size(); ++i)
-			quads += Glyph_Pages[i]->render_positions.size();
-		warningstream << "FONTDIAG: draw " << utext.size() << " chars, " << quads
-			<< " quads, line height " << lineHeight << ", at "
-			<< position.UpperLeftCorner.X << "," << position.UpperLeftCorner.Y
-			<< ", alpha " << (colors.empty() ? -1 : (int)colors[0].getAlpha()) << std::endl;
-	}
 	core::array<core::vector2di> tmp_positions;
 	core::array<core::recti> tmp_source_rects;
 	for (u32 page_i = 0; page_i < Glyph_Pages.size(); ++page_i) {
