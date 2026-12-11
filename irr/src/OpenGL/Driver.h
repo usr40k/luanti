@@ -85,6 +85,8 @@ public:
 	//! queries the features of the driver, returns true if feature is available
 	bool queryFeature(E_VIDEO_DRIVER_FEATURE feature) const override
 	{
+		if (feature == EVDF_TEXTURE_NPOT && !NPOTSupported)
+			return false;
 		return FeatureEnabled[feature] && COpenGL3ExtensionHandler::queryFeature(feature);
 	}
 
