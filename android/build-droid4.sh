@@ -18,6 +18,9 @@ sed -i 's/^\tmake$/\tmake -C intl/; s/--enable-static --disable-shared$/--enable
 # libzip: its command line tools need fts, which Android 4.1 lacks
 sed -i 's/-DBUILD_{EXAMPLES,OSSFUZZ,REGRESS}=OFF/-DBUILD_{TOOLS,EXAMPLES,OSSFUZZ,REGRESS,DOC}=OFF/' "$work/scripts/LibZip.sh"
 
+# OpenAL Soft: newer releases need C++20 library features that NDK r23 lacks
+sed -i 's/^ver=1\.25\.1$/ver=1.23.1/; s/-DALSOFT_NO_CONFIG_UTIL=TRUE/-DALSOFT_NO_CONFIG_UTIL=TRUE -DALSOFT_UTILS=FALSE -DALSOFT_EXAMPLES=FALSE/' "$work/scripts/OpenAL-Soft.sh"
+
 cd "$work"
 for script in scripts/*.sh; do
 	name=$(basename "$script" .sh)
