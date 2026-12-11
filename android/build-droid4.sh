@@ -10,6 +10,11 @@ out=$here/native/deps/armeabi-v7a
 sed -i 's/^\(\s*\)API=21$/\1API=16/' "$work/build.sh"
 grep -q 'API=16$' "$work/build.sh" || { echo "could not set API level in build.sh"; exit 1; }
 
+# Gettext: bionic at API 16 lacks things the gettext command line tools need, and
+# only libintl is used, so build just that. Without tsearch libintl uses its
+# own list-based cache instead of calling a function that is not there.
+sed -i 's/^\tmake$/\tmake -C intl/; s/--enable-static --disable-shared$/--enable-static --disable-shared ac_cv_func_tsearch=no/' "$work/scripts/Gettext.sh"
+
 cd "$work"
 for script in scripts/*.sh; do
 	name=$(basename "$script" .sh)
