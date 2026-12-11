@@ -66,7 +66,10 @@ public class GameActivity extends SDLActivity {
 
 	@Override
 	protected String[] getLibraries() {
+		// Before API 18 the linker doesn't find dependencies in the app's
+		// library directory, so they have to be loaded first.
 		return new String[] {
+			"c++_shared",
 			"luanti"
 		};
 	}
