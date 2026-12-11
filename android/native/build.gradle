@@ -4,7 +4,7 @@ apply plugin: 'de.undercouch.download'
 android {
 	ndkVersion "$ndk_version"
 	defaultConfig {
-		minSdkVersion 21
+		minSdkVersion 16
 		compileSdk = 36
 		externalNativeBuild {
 			cmake {
@@ -30,7 +30,7 @@ android {
 		abi {
 			enable true
 			reset()
-			include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+			include 'armeabi-v7a'
 		}
 	}
 
