@@ -118,6 +118,11 @@ void COpenGLES2Driver::initFeatures()
 	const bool MRTSupported = Version.Major >= 3 || queryExtension("GL_EXT_draw_buffers");
 	LODBiasSupported = queryExtension("GL_EXT_texture_lod_bias");
 	AnisotropicFilterSupported = queryExtension("GL_EXT_texture_filter_anisotropic");
+	// Plain ES 2.0 can't repeat or mipmap NPOT textures: they sample as black.
+	// Without full support, textures are scaled up to power-of-two sizes.
+	NPOTSupported = Version.Major >= 3 || queryExtension("GL_OES_texture_npot");
+	os::Printer::log(NPOTSupported ? "Full NPOT texture support" :
+		"No full NPOT texture support, using power-of-two textures", ELL_INFORMATION);
 	BlendMinMaxSupported = (Version.Major >= 3) || FeatureAvailable[IRR_GL_EXT_blend_minmax];
 	TextureMultisampleSupported = isVersionAtLeast(3, 1);
 	Texture2DArraySupported = Version.Major >= 3 || queryExtension("GL_EXT_texture_array");
