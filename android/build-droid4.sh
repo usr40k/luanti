@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Builds the native dependencies for API 16, then the debug APK.
+# Run from anywhere: nix-shell android/droid4-shell.nix --run 'bash android/build-droid4.sh'
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+work=$here/droid4-deps
+out=$here/native/deps/armeabi-v7a
+
+[ -d "$work" ] || git clone https://github.com/luanti-org/luanti_android_deps "$work"
+sed -i 's/^\(\s*\)API=21$/\1API=16/' "$work/build.sh"
+grep -q 'API=16$' "$work/build.sh" || { echo "could not set API level in build.sh"; exit 1; }
+
+cd "$work"
+for script in scripts/*.sh; do
+	name=$(basename "$script" .sh)
+	[ -e "done-$name" ] && continue
+	bash -e build.sh "$name" armeabi-v7a
+	touch "done-$name"
+done
+
+# Only copied once everything built: Gradle skips its API 21 download if this exists
+rm -rf "$out"
+mkdir -p "$out"
+cp -a deps/armeabi-v7a/. "$out/"
+
+cd "$here"
+./gradlew assembleDebug
+find "$here/app/build/outputs/apk" -name '*.apk'

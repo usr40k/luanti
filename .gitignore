@@ -142,3 +142,6 @@ lib/irrlichtmt
 
 # Generated mod storage database
 client/mod_storage.sqlite
+
+# Droid 4 build
+/android/droid4-deps/
