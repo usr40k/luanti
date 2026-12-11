@@ -1,6 +1,7 @@
 package net.minetest.minetest;
 
 import android.content.Context;
+import android.os.Environment;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -20,10 +21,17 @@ public class Utils {
 
 	@NonNull
 	public static File getUserDataDirectory(@NonNull Context context) {
-		File extDir = Objects.requireNonNull(
-			context.getExternalFilesDir(null),
-			"Cannot get external file directory"
-		);
+		// Once data lives in internal storage, stay there so worlds don't vanish
+		File internal = new File(context.getFilesDir(), "Minetest");
+		if (internal.isDirectory())
+			return internal;
+
+		File extDir = context.getExternalFilesDir(null);
+		if (extDir == null) {
+			Log.w("Utils", "No external files directory (storage state: " +
+				Environment.getExternalStorageState() + "), using internal storage");
+			return createDirs(context.getFilesDir(), "Minetest");
+		}
 		return createDirs(extDir, "Minetest");
 	}
 
